@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<div id="temp">Loading...</div>
+
+<script>
+const lat = 63.4305;   // Trondheim latitude
+const lon = 10.3951;  // Trondheim longitude
+
+const url = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat}&lon=${lon}`;
+
+fetch(url, {
+  headers: {
+    "User-Agent": "simple-weather-site"
+  }
+})
+  .then(res => res.json())
+  .then(data => {
+    const temp =
+      data.properties.timeseries[0].data.instant.details.air_temperature;
+
+    document.getElementById("temp").innerText =
+      temp + " °C";
+  })
+  .catch(() => {
+    document.getElementById("temp").innerText =
+      "Failed to load temperature";
+  });
+</script>
+
+</body>
+</html>
